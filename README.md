@@ -48,3 +48,10 @@ backslash escapes only `$`, `` ` ``, `"`, `\`, and newline; before any other
 character the backslash is kept. Outside quotes, backslash escapes the next
 character, and a backslash immediately before a newline is a line continuation
 that produces nothing. Empty quoted strings produce empty tokens.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
